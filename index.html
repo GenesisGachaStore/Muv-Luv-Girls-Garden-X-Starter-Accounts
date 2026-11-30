@@ -2107,6 +2107,8 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
     const image = e.target.closest('#accounts .acc > img');
     if (image) {
       e.preventDefault();
+      // On phones, account images are display-only: never open the lightbox.
+      if (window.matchMedia('(max-width: 600px)').matches) return;
       openViewer(image);
       return;
     }
@@ -2186,6 +2188,10 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
   }
 }
 @media (max-width: 600px) {
+  /* Phone: account images are not clickable and the lightbox is disabled. */
+  #accounts .acc > img { cursor: default !important; }
+  #accountImageViewer { display: none !important; }
+
   /* Phone: one account card per row */
   .accounts {
     grid-template-columns: minmax(0, 1fr) !important;
