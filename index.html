@@ -2185,19 +2185,29 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
     gap: 8px !important;
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 600px) {
+  /* Phone: one account card per row */
   .accounts {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 5px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .accounts .acc {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .accounts .acc > img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
   }
   .acc-title {
-    padding: 6px 3px;
-    font-size: 11px;
-    gap: 4px;
+    padding: 8px 6px;
+    font-size: 13px;
+    gap: 5px;
   }
   .acc-price-badge {
-    padding: 2px 5px;
-    font-size: 10px;
+    padding: 3px 6px;
+    font-size: 11px;
   }
 }
 </style>
