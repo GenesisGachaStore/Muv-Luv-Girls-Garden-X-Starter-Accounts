@@ -1709,55 +1709,80 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 #accountImageViewer .viewer-next { right:18px; top:50%; transform:translateY(-50%); }
 #accountImageViewer .viewer-btn:hover { background:#6b21a8; color:#fff; box-shadow:0 0 16px rgba(255,204,0,.55); }
 .acc > img { cursor:zoom-in; }
-@media(max-width:600px) {
-  /* Phone preview: show exactly one account image at a time, with clear side arrows */
+@media (max-width: 600px) {
+  /* Phone: one large image in the preview; arrows stay fixed at screen edges. */
   #accountImageViewer {
-    padding:72px 56px 22px;
-    overflow:hidden;
-    touch-action:pan-y;
+    position: fixed !important;
+    inset: 0 !important;
+    display: none;
+    padding: 64px 62px 18px !important;
+    overflow: hidden !important;
+    align-items: center !important;
+    justify-content: center !important;
+    touch-action: pan-y;
   }
+  #accountImageViewer.open { display: flex !important; }
   #accountImageViewer .viewer-content {
-    width:100%;
-    max-width:100%;
-    gap:10px;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    gap: 8px !important;
   }
   #accountImageViewer .viewer-title {
-    font-size:17px;
-    line-height:1.2;
+    flex: 0 0 auto;
+    font-size: 16px !important;
+    line-height: 1.2;
   }
   #accountImageViewer .viewer-content img {
-    width:auto;
-    max-width:100%;
-    max-height:calc(100dvh - 145px);
-    object-fit:contain;
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 125px) !important;
+    object-fit: contain !important;
   }
   #accountImageViewer .viewer-btn {
-    z-index:5;
-    width:42px;
-    height:42px;
-    min-width:42px;
-    min-height:42px;
-    font-size:28px;
-    line-height:1;
-    padding:0;
-    background:rgba(36,18,57,.96);
-    box-shadow:0 2px 12px rgba(0,0,0,.8),0 0 10px rgba(255,204,0,.3);
-    touch-action:manipulation;
-    -webkit-tap-highlight-color:transparent;
+    position: fixed !important;
+    z-index: 1000002 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 52px !important;
+    height: 58px !important;
+    min-width: 52px !important;
+    min-height: 58px !important;
+    padding: 0 !important;
+    border: 2px solid #ffcc00 !important;
+    border-radius: 14px !important;
+    background: rgba(36,18,57,.98) !important;
+    color: #ffe680 !important;
+    font-size: 38px !important;
+    line-height: 1 !important;
+    box-shadow: 0 3px 14px rgba(0,0,0,.9), 0 0 12px rgba(255,204,0,.45) !important;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   #accountImageViewer .viewer-prev {
-    left:6px;
-    top:50%;
-    transform:translateY(-50%);
+    left: 4px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
   }
   #accountImageViewer .viewer-next {
-    right:6px;
-    top:50%;
-    transform:translateY(-50%);
+    right: 4px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
   }
   #accountImageViewer .viewer-close {
-    top:10px;
-    right:10px;
+    top: 8px !important;
+    right: 8px !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    font-size: 28px !important;
+    border-radius: 50% !important;
   }
 }
 
@@ -2078,14 +2103,22 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
   });
 
   let touchStartX = null;
+  let touchStartedOnButton = false;
   viewer.addEventListener('touchstart', e => {
-    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+    touchStartedOnButton = !!e.target.closest('.viewer-btn');
+    touchStartX = (!touchStartedOnButton && e.touches.length === 1)
+      ? e.touches[0].clientX : null;
   }, {passive:true});
   viewer.addEventListener('touchend', e => {
-    if (touchStartX === null || !e.changedTouches.length) return;
+    if (touchStartX === null || touchStartedOnButton || !e.changedTouches.length) {
+      touchStartX = null;
+      touchStartedOnButton = false;
+      return;
+    }
     const deltaX = e.changedTouches[0].clientX - touchStartX;
     if (Math.abs(deltaX) > 45) move(deltaX < 0 ? 1 : -1);
     touchStartX = null;
+    touchStartedOnButton = false;
   }, {passive:true});
 })();
 </script>
@@ -2159,5 +2192,21 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 }
 </style>
 
+
+<style id="mobile-account-preview-final-fix">
+@media (max-width: 600px) {
+  #accountImageViewer { padding-left: 62px !important; padding-right: 62px !important; }
+  #accountImageViewer .viewer-prev, #accountImageViewer .viewer-next {
+    position: fixed !important; top: 50% !important; z-index: 1000002 !important;
+    width: 52px !important; height: 58px !important;
+  }
+  #accountImageViewer .viewer-prev { left: 4px !important; }
+  #accountImageViewer .viewer-next { right: 4px !important; }
+  #accountImageViewer .viewer-content img {
+    max-width: 100% !important; max-height: calc(100dvh - 125px) !important;
+    object-fit: contain !important;
+  }
+}
+</style>
 </body>
 </html>
