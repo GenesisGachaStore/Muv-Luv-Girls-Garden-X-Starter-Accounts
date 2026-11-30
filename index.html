@@ -1710,12 +1710,55 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 #accountImageViewer .viewer-btn:hover { background:#6b21a8; color:#fff; box-shadow:0 0 16px rgba(255,204,0,.55); }
 .acc > img { cursor:zoom-in; }
 @media(max-width:600px) {
-  #accountImageViewer { padding:72px 48px 20px; }
-  #accountImageViewer .viewer-title { font-size:17px; }
-  #accountImageViewer .viewer-btn { width:40px; height:40px; font-size:25px; }
-  #accountImageViewer .viewer-prev { left:5px; }
-  #accountImageViewer .viewer-next { right:5px; }
-  #accountImageViewer .viewer-close { top:10px; right:10px; }
+  /* Phone preview: show exactly one account image at a time, with clear side arrows */
+  #accountImageViewer {
+    padding:72px 56px 22px;
+    overflow:hidden;
+    touch-action:pan-y;
+  }
+  #accountImageViewer .viewer-content {
+    width:100%;
+    max-width:100%;
+    gap:10px;
+  }
+  #accountImageViewer .viewer-title {
+    font-size:17px;
+    line-height:1.2;
+  }
+  #accountImageViewer .viewer-content img {
+    width:auto;
+    max-width:100%;
+    max-height:calc(100dvh - 145px);
+    object-fit:contain;
+  }
+  #accountImageViewer .viewer-btn {
+    z-index:5;
+    width:42px;
+    height:42px;
+    min-width:42px;
+    min-height:42px;
+    font-size:28px;
+    line-height:1;
+    padding:0;
+    background:rgba(36,18,57,.96);
+    box-shadow:0 2px 12px rgba(0,0,0,.8),0 0 10px rgba(255,204,0,.3);
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  #accountImageViewer .viewer-prev {
+    left:6px;
+    top:50%;
+    transform:translateY(-50%);
+  }
+  #accountImageViewer .viewer-next {
+    right:6px;
+    top:50%;
+    transform:translateY(-50%);
+  }
+  #accountImageViewer .viewer-close {
+    top:10px;
+    right:10px;
+  }
 }
 
 </style>
