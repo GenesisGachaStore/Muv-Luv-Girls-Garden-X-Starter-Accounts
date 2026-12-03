@@ -2329,9 +2329,7 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
     });
     status.replaceChildren();
     const summary = document.createElement("span");
-    summary.textContent = selectedHeroes.length
-      ? `Showing ${visible} of ${loadedAccounts} accounts • Contains all ${selectedHeroes.length} selected hero(s)`
-      : `Showing ${loadedAccounts} accounts • Select heroes to filter`;
+    summary.textContent = `Showing ${visible} of ${loadedAccounts} accounts`;
     status.appendChild(summary);
     if (selectedHeroes.length) {
       const reset = document.createElement("button");
