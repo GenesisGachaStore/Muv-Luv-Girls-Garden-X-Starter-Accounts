@@ -2889,5 +2889,29 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 })();
 </script>
 
+
+
+<style id="muvluv-mobile-five-heroes">
+/* Phones: show exactly five hero tiles in each row */
+@media (max-width: 768px) {
+  #heroesGrid.heroes-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  #heroesGrid.heroes-grid > .hero-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+  }
+}
+@media (max-width: 380px) {
+  #heroesGrid.heroes-grid { gap: 5px !important; }
+}
+</style>
+
 </body>
 </html>
