@@ -1563,18 +1563,18 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   text-transform:uppercase;
 }
 .matched-hero-badge {
-  padding:3px 8px 3px 3px;
+  padding:3px;
   display:flex;
   align-items:center;
-  gap:6px;
+  justify-content:center;
   border:2px solid #ffcc00;
   border-radius:6px;
   background:rgba(0,0,0,.55);
   box-shadow:0 0 10px rgba(255,204,0,.55);
 }
 .matched-hero-badge img {
-  width:32px!important;
-  height:32px!important;
+  width:48px!important;
+  height:48px!important;
   padding:0!important;
   border-radius:4px;
   object-fit:cover;
@@ -1945,6 +1945,170 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   }
 }
 </style>
+
+<style id="muvluv-hero-tiles-clean">
+/* Larger image-only hero tiles; full artwork stays visible */
+.heroes-grid {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  max-width: 1040px !important;
+}
+.hero-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border-radius: 9px !important;
+}
+.hero-card img {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  background: #10091b !important;
+}
+.hero-card .cb-area {
+  position: absolute !important;
+  top: 5px !important;
+  right: 5px !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.hero-card .cb {
+  width: 19px !important;
+  height: 19px !important;
+  border-radius: 4px !important;
+}
+@media (max-width: 600px) {
+  .heroes-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+}
+@media (max-width: 380px) {
+  .heroes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; }
+}
+</style>
+
+
+<style id="muvluv-hero-fit-10-final">
+/* Keep the exact portrait proportions and 12-column sizing from the backup.
+   The checkbox is placed BELOW the full-size portrait, not over it. */
+.bleach-panel .heroes-grid,
+#heroesGrid {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  gap: 5px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 0 6px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid > .hero-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid > .hero-card > img {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 187 / 240 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  background: #10091b !important;
+}
+#heroesGrid .hero-name-label { display: none !important; }
+/* Dedicated checkbox row below the unchanged full-size hero image. */
+#heroesGrid .cb-area {
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 0 25px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 25px !important;
+  min-height: 25px !important;
+  margin: 0 !important;
+  padding: 3px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #6b42a8 !important;
+  background: #26173d !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid .cb {
+  display: flex !important;
+  position: relative !important;
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  min-height: 17px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid #d6a800 !important;
+  border-radius: 3px !important;
+  background: #140b24 !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid .hero-card.active .cb::after {
+  content: "✔" !important;
+  display: block !important;
+  color: #140b24 !important;
+  font: 900 12px/1 Arial, sans-serif !important;
+}
+</style>
+
+<style id="muvluv-hero-filter-hidden">#accounts .acc[hidden]{display:none!important;}</style>
+
+<style id="muvluv-reference-style-hero-checkbox">
+/* Same checkbox treatment as the Bleach reference: animated gold box + CSS tick. */
+#heroesGrid .hero-card .cb {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  color: #140b24 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+#heroesGrid .hero-card.active .cb {
+  background: #ffcc00 !important;
+  border-color: #fff0a6 !important;
+  animation: cbSelectedGoldGlow 2.2s ease-in-out infinite !important;
+}
+#heroesGrid .hero-card.active .cb::after {
+  content: "✔" !important;
+  display: block !important;
+  color: #140b24 !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+</style>
+
 </head>
 <body>
 <main class="container">
@@ -1988,6 +2152,7 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 <section aria-label="Muv-Luv Girls' Garden X account catalog" class="bleach-panel">
 <div class="bleach-title">MUV-LUV GIRLS' GARDEN X</div>
 <div class="bleach-subtitle">NA • STARTER ACCOUNTS</div>
+<div class="heroes-grid" id="heroesGrid" aria-label="Hero selection"></div>
 </section>
 <div aria-live="polite" class="status" id="status">Loading accounts...</div>
 <div class="accounts" id="accounts"></div>
@@ -2052,12 +2217,130 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 (() => {
   "use strict";
 
+  // Hero portraits are loaded in numeric order: heroes/hero_1 ... heroes/hero_78.
+  const HERO_FOLDER = "heroes/";
+  const HERO_COUNT = 78;
+  const HERO_EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
+  const grid = document.getElementById("heroesGrid");
+  if (!grid) return;
+
+  function findHeroImage(number) {
+    return new Promise(resolve => {
+      let extensionIndex = 0;
+      const tryNext = () => {
+        if (extensionIndex >= HERO_EXTENSIONS.length) {
+          resolve(null);
+          return;
+        }
+        const src = `${HERO_FOLDER}hero_${number}.${HERO_EXTENSIONS[extensionIndex++]}`;
+        const image = new Image();
+        image.onload = () => resolve(src);
+        image.onerror = tryNext;
+        image.src = src;
+      };
+      tryNext();
+    });
+  }
+
+  async function loadHeroes() {
+    for (let number = 1; number <= HERO_COUNT; number++) {
+      const src = await findHeroImage(number);
+      if (!src) {
+        console.warn(`Hero image not found: hero_${number} (png/jpg/jpeg/webp)`);
+        continue;
+      }
+
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "hero-card";
+      card.setAttribute("aria-pressed", "false");
+      card.setAttribute("aria-label", `Hero ${number}`);
+
+      const image = document.createElement("img");
+      image.src = src;
+      image.alt = `Hero ${number}`;
+      image.loading = "lazy";
+      image.decoding = "async";
+
+      const checkArea = document.createElement("span");
+      checkArea.className = "cb-area";
+      const check = document.createElement("span");
+      check.className = "cb";
+      check.setAttribute("aria-hidden", "true");
+      checkArea.appendChild(check);
+
+      card.append(image, checkArea);
+      card.dataset.heroId = String(number);
+      card.addEventListener("click", () => {
+        const active = card.classList.toggle("active");
+        card.setAttribute("aria-pressed", String(active));
+        const selected = Array.from(grid.querySelectorAll(".hero-card.active"))
+          .map(item => Number(item.dataset.heroId))
+          .sort((a, b) => a - b);
+        window.dispatchEvent(new CustomEvent("muvluv:hero-filter-change", {
+          detail: { selected }
+        }));
+      });
+      grid.appendChild(card);
+    }
+  }
+
+  loadHeroes().catch(error => console.error("Hero loading failed:", error));
+})();
+</script>
+
+<script>
+(() => {
+  "use strict";
+
   // HTML file should sit next to the "accounts" folder.
   // Each account folder contains its three images: accounts/Account#1/acc_1.jpg, etc.
   const ACCOUNT_FOLDER = "accounts/";
   const BATCH_SIZE = 25;
+  // Exact account-to-hero matches from the verified SSR anchor scan.
+  const ACCOUNT_HEROES = {"1":[1,2,3,4,5,6,7],"2":[20,1,22,57,13,53,58],"3":[50,70,60,25,59,62,29,69],"4":[64,17,10,27,44,39,29,68],"5":[65,15,27,70,23,57,6,25,53,36,45,59,34],"6":[8,9,23,25,33,59,46,68],"7":[26,72,11,52,25,61,46,41],"8":[20,47,75,26,49,18,61],"9":[42,15,2,21,3,45,66,69],"10":[8,9,10,11,12,5,13],"11":[20,16,21,22,23,24,25],"12":[26,17,27,23,28,29,30],"13":[15,10,12,23,31,32,33,34],"14":[35,15,6,32,36,33,37],"15":[14,38,10,5,39,37,40,41],"16":[42,43,44,18,45,7,46],"17":[47,14,48,4,49,44,32,29],"18":[50,51,9,17,52,53,54,55],"19":[1,27,23,56,31,52,18,54,55,69],"20":[51,26,10,43,39,59,58],"21":[35,16,60,25,45,61,7,55,69],"22":[1,11,31,13,62,40,54,41],"23":[63,1,64,23,18,53,59,54],"24":[65,57,33,59,62,66,67,19],"25":[2,9,21,27,12,53,62,68,54,69],"26":[42,4,33,7,19,34,69],"27":[20,9,49,32,62,68,55],"28":[47,63,8,26,4,31,45,61,39,68,69],"29":[22,70,71,24,33,40,46],"30":[72,9,3,4,13,44,37],"31":[21,64,11,24,56,6,18],"32":[42,73,11,44,18,62,41,55],"33":[16,70,71,4,56,74,39],"34":[75,12,4,43,6,18,7,46],"35":[14,71,4,5,44,33,59,28],"36":[47,75,15,1,2,45,37,66],"37":[35,12,23,53,33,66,19],"38":[1,22,76,71,52,33,59],"39":[72,21,27,6,44,37,7],"40":[50,42,8,13,37,29,41,69],"41":[75,15,73,71,53,7,29],"42":[35,14,63,11,4,53,36,37],"43":[20,42,27,12,44,36,66,34],"44":[14,21,49,6,74,37,54],"45":[51,65,3,17,56,57,46,55],"46":[20,8,17,6,36,41,55],"47":[65,38,48,56,25,74,66],"48":[35,15,63,73,22,57,7,69],"49":[42,27,70,44,53,77,37],"50":[75,65,73,49,18,66,41,55],"51":[20,8,38,27,4,55,69],"52":[35,27,60,36,77,40,58],"53":[20,38,71,6,44,53,66,29,41],"54":[65,72,17,27,6,18,58],"55":[47,14,75,17,74,39,55],"56":[72,4,78,18,33,62,34],"57":[75,16,10,11,31,6,77,37,7],"58":[75,3,60,71,45,66,40],"59":[42,11,7,54,41,55,69],"60":[9,11,60,71,49,31,32,36,77,37],"61":[15,16,3,4,57,13,77],"62":[47,63,23,25,36,40,55],"63":[15,9,3,44,62,40,68],"64":[16,22,53,36,37,58,30],"65":[14,26,2,21,31,74,62,46],"66":[3,22,71,56,13,53,39,41,55,69],"67":[47,70,23,52,53,66,58],"68":[65,43,57,6,44,55,69],"69":[20,47,9,71,56,36,77],"70":[2,48,21,25,39,7,58],"71":[42,38,11,49,25,62,46,19],"72":[65,38,72,23,31,37,40],"73":[75,16,8,72,48,29,34],"74":[25,15,53,43,40,31,65,29],"75":[75,16,8,4,24,13,37,54],"76":[35,26,5,24,57,33,37],"77":[20,75,26,22,12,59,62],"78":[17,27,4,31,44,61,7,29,34],"79":[35,63,8,72,64,18,32,34],"80":[12,71,45,61,7,66,55],"81":[15,48,64,12,18,33,7],"82":[35,51,56,36,40,54,41],"83":[38,71,5,13,77,62,7],"84":[63,8,71,4,53,37,41],"85":[31,44,45,39,7,28,69],"86":[47,16,71,13,36,58,69],"87":[20,26,11,60,74,77,69],"88":[51,72,22,71,4,24,62,66,58,55],"89":[65,15,48,60,5,18,53,55],"90":[1,2,72,3,11,18,37],"91":[64,3,11,57,18,25,33,34],"92":[42,75,9,3,13,33,29,69],"93":[72,60,71,36,59,37,69],"94":[63,3,56,31,18,62,66],"95":[75,63,38,12,70,18,36],"96":[26,17,52,53,39,37,68],"97":[9,13,52,39,37,58,68],"98":[16,9,64,22,4,37,54],"99":[15,38,21,60,52,39,40,54],"100":[14,15,16,2,17,4,18,19]};
   const accountList = document.getElementById("accounts");
   const status = document.getElementById("status");
+  let selectedHeroes = [];
+  let loadedAccounts = 0;
+
+  function applyHeroFilter() {
+    const cards = Array.from(accountList.querySelectorAll(".acc"));
+    let visible = 0;
+    cards.forEach(card => {
+      const heroes = (card.dataset.heroIds || "").split(",").filter(Boolean).map(Number);
+      const matches = selectedHeroes.length === 0 ||
+        selectedHeroes.every(heroId => heroes.includes(heroId));
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+    status.replaceChildren();
+    const summary = document.createElement("span");
+    summary.textContent = selectedHeroes.length
+      ? `Showing ${visible} of ${loadedAccounts} accounts • Contains all ${selectedHeroes.length} selected hero(s)`
+      : `Showing ${loadedAccounts} accounts • Select heroes to filter`;
+    status.appendChild(summary);
+    if (selectedHeroes.length) {
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "reset-btn";
+      reset.textContent = "Reset Filter";
+      reset.addEventListener("click", () => {
+        document.querySelectorAll("#heroesGrid .hero-card.active").forEach(card => {
+          card.classList.remove("active");
+          card.setAttribute("aria-pressed", "false");
+        });
+        selectedHeroes = [];
+        applyHeroFilter();
+      });
+      status.appendChild(reset);
+    }
+  }
+
+  window.addEventListener("muvluv:hero-filter-change", event => {
+    selectedHeroes = Array.isArray(event.detail?.selected) ? event.detail.selected : [];
+    applyHeroFilter();
+  });
 
   function checkImage(number) {
     return new Promise((resolve) => {
@@ -2072,6 +2355,8 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   function addAccount(account) {
     const card = document.createElement("article");
     card.className = "acc";
+    card.dataset.accountNumber = String(account.number);
+    card.dataset.heroIds = (ACCOUNT_HEROES[String(account.number)] || []).join(",");
 
     const title = document.createElement("div");
     title.className = "acc-title";
@@ -2115,9 +2400,12 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
     found.sort((a, b) => a.number - b.number);
     found.forEach(addAccount);
 
-    status.textContent = found.length
-      ? `Showing ${found.length} accounts`
-      : `No account images found. Check folders such as ${ACCOUNT_FOLDER}Account#1/ and the acc_1 image inside each folder.`;
+    loadedAccounts = found.length;
+    if (found.length) {
+      applyHeroFilter();
+    } else {
+      status.textContent = `No account images found. Check folders such as ${ACCOUNT_FOLDER}Account#1/ and the acc_1 image inside each folder.`;
+    }
   }
 
   loadAccounts().catch(error => {
@@ -2488,7 +2776,69 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
   text-align: center !important;
 }
 
+
+/* Hero thumbnails: 12 per row, scaled to fit the available width without horizontal scrolling. */
 </style>
+
+
+<script id="matched-badges-js">
+(function () {
+  function updateMatchedBadges() {
+    const activeHeroes = Array.from(document.querySelectorAll(".hero-card.active"));
+    const accountCards = document.querySelectorAll("#accounts .acc");
+
+    accountCards.forEach((card) => {
+      card.querySelector(".matched-box")?.remove();
+      if (!activeHeroes.length) return;
+
+      const box = document.createElement("div");
+      box.className = "matched-box";
+
+      const label = document.createElement("span");
+      label.className = "matched-label";
+      label.textContent = "⭐ Matched:";
+      box.appendChild(label);
+
+      activeHeroes.forEach((hero) => {
+        const image = hero.querySelector("img");
+        const name = hero.querySelector(".hero-name-label")?.textContent.trim()
+          || image?.alt
+          || "Hero";
+
+        const badge = document.createElement("div");
+        badge.className = "matched-hero-badge";
+
+        if (image) {
+          const badgeImage = document.createElement("img");
+          badgeImage.src = image.src;
+          badgeImage.alt = name;
+          badge.appendChild(badgeImage);
+        }
+
+        box.appendChild(badge);
+      });
+
+      const title = card.querySelector(".acc-title");
+      if (title) title.insertAdjacentElement("afterend", box);
+      else card.prepend(box);
+    });
+  }
+
+  const accountList = document.getElementById("accounts");
+  if (accountList) {
+    const observer = new MutationObserver(updateMatchedBadges);
+    observer.observe(accountList, { childList: true });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest(".hero-card, .reset-btn")) {
+      requestAnimationFrame(updateMatchedBadges);
+    }
+  });
+
+  updateMatchedBadges();
+})();
+</script>
 
 </body>
 </html>
