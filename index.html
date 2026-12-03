@@ -2360,7 +2360,15 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 
     const title = document.createElement("div");
     title.className = "acc-title";
-    title.textContent = `Account #${account.number}`;
+
+    const accountLabel = document.createElement("span");
+    accountLabel.textContent = `Account #${account.number}`;
+
+    const priceBadge = document.createElement("span");
+    priceBadge.className = "acc-price-badge";
+    priceBadge.textContent = "15 Euro";
+
+    title.append(accountLabel, priceBadge);
 
     const image = document.createElement("img");
     image.src = account.src;
