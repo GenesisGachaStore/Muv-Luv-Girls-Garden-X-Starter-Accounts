@@ -2150,8 +2150,8 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 <span class="pay-badge pay-steam">🎮 Steam Gift Cards (EU)</span>
 </div>
 <section aria-label="Muv-Luv Girls' Garden X account catalog" class="bleach-panel">
-<div class="bleach-title">MUV-LUV GIRLS' GARDEN X</div>
-<div class="bleach-subtitle">NA • STARTER ACCOUNTS</div>
+<div class="bleach-title-strip">MUV-LUV GIRLS' GARDEN X <span class="bleach-catalog-line">NA • STARTER ACCOUNTS</span></div>
+<div class="hero-filter-heading">SELECT HEROES TO FILTER</div>
 <div class="heroes-grid" id="heroesGrid" aria-label="Hero selection"></div>
 </section>
 <div aria-live="polite" class="status" id="status">Loading accounts...</div>
@@ -2778,6 +2778,47 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
 
 
 /* Hero thumbnails: 12 per row, scaled to fit the available width without horizontal scrolling. */
+
+/* Muv-Luv header — adapted from the supplied Bleach catalog reference */
+.bleach-panel .bleach-title-strip {
+  display:flex !important; flex-wrap:wrap !important; align-items:baseline !important;
+  justify-content:center !important; gap:5px 12px !important; width:100% !important;
+  min-height:0 !important; padding:8px 10px !important; margin:0 0 7px !important;
+  color:#ffd76a !important; font-size:clamp(15px, 1.5vw, 22px) !important;
+  font-weight:900 !important; letter-spacing:1.2px !important; line-height:1.25 !important;
+  text-align:center !important; text-transform:uppercase !important; white-space:normal !important;
+  background:linear-gradient(100deg,#b87916 0%,#ffe58a 22%,#fff4c2 38%,#ffd34f 52%,#fff0a3 68%,#c58a24 100%) !important;
+  background-size:220% auto !important; -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; border:0 !important; border-radius:0 !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 0 4px rgba(255,196,55,.42)) drop-shadow(0 2px 9px rgba(255,164,0,.24)) !important;
+  animation:muvHeaderGoldShine 6s ease-in-out infinite !important;
+}
+.bleach-panel .bleach-catalog-line {
+  color:#ffd76a !important; font-size:.72em !important; font-weight:900 !important;
+  letter-spacing:1px !important; white-space:normal !important; -webkit-text-fill-color:transparent !important;
+  background:linear-gradient(100deg,#c18a28,#fff0a6,#ffd34f,#fff3bd,#c18a28) !important;
+  background-size:220% auto !important; -webkit-background-clip:text !important; background-clip:text !important;
+  filter:drop-shadow(0 0 4px rgba(255,196,55,.38)) !important;
+  animation:muvHeaderGoldShine 6s ease-in-out infinite !important;
+}
+@keyframes muvHeaderGoldShine {
+  0%,100% { background-position:0% 50%; filter:drop-shadow(0 0 3px rgba(255,196,55,.32)) drop-shadow(0 2px 7px rgba(255,164,0,.18)); }
+  50% { background-position:100% 50%; filter:drop-shadow(0 0 6px rgba(255,220,100,.58)) drop-shadow(0 2px 12px rgba(255,164,0,.32)); }
+}
+.bleach-panel .hero-filter-heading {
+  display:block !important; width:fit-content !important; max-width:100% !important;
+  margin:0 auto 16px !important; padding:5px 16px !important; color:#e8d5ff !important;
+  font-size:12px !important; font-weight:800 !important; letter-spacing:2px !important;
+  line-height:1.35 !important; text-align:center !important; text-transform:uppercase !important;
+  background:rgba(0,0,0,.32) !important; border:1px solid rgba(168,85,247,.38) !important;
+  border-radius:20px !important;
+}
+@media (max-width:600px) {
+  .bleach-panel .bleach-title-strip { font-size:clamp(15px,4.2vw,20px) !important; letter-spacing:clamp(.5px,.2vw,1.2px) !important; }
+  .bleach-panel .hero-filter-heading { padding:5px 9px !important; letter-spacing:.6px !important; }
+}
+
 </style>
 
 
