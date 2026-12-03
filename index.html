@@ -2610,9 +2610,13 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
     if (!images.length) return;
     currentIndex = (index + images.length) % images.length;
     const image = images[currentIndex];
-    const cardTitle = image.closest('.acc')?.querySelector('.acc-title')?.textContent?.trim();
-    const match = (cardTitle || image.alt || '').match(/Account\s*#?\s*(\d+)/i);
-    const accountNumber = match ? match[1] : String(currentIndex + 1);
+    // Read the exact number from the card dataset. The visible title also
+    // contains the price badge ("15 Euro"), so parsing textContent can merge
+    // the account number and price (e.g. "Account #11515 Euro").
+    const card = image.closest('.acc');
+    const storedNumber = card?.dataset.accountNumber;
+    const match = (image.alt || '').match(/Account\s*#?\s*(\d+)/i);
+    const accountNumber = storedNumber || (match ? match[1] : String(currentIndex + 1));
     preview.src = image.currentSrc || image.src;
     preview.alt = `Account #${accountNumber}`;
     title.textContent = `Account #${accountNumber}`;
