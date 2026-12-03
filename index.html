@@ -2242,47 +2242,60 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
     });
   }
 
+  function createHeroCard(number, src) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "hero-card";
+    card.setAttribute("aria-pressed", "false");
+    card.setAttribute("aria-label", `Hero ${number}`);
+
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = `Hero ${number}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const checkArea = document.createElement("span");
+    checkArea.className = "cb-area";
+    const check = document.createElement("span");
+    check.className = "cb";
+    check.setAttribute("aria-hidden", "true");
+    checkArea.appendChild(check);
+
+    card.append(image, checkArea);
+    card.dataset.heroId = String(number);
+    card.addEventListener("click", () => {
+      const active = card.classList.toggle("active");
+      card.setAttribute("aria-pressed", String(active));
+      const selected = Array.from(grid.querySelectorAll(".hero-card.active"))
+        .map(item => Number(item.dataset.heroId))
+        .sort((a, b) => a - b);
+      window.dispatchEvent(new CustomEvent("muvluv:hero-filter-change", {
+        detail: { selected }
+      }));
+    });
+    return card;
+  }
+
   async function loadHeroes() {
-    for (let number = 1; number <= HERO_COUNT; number++) {
-      const src = await findHeroImage(number);
+    // Probe all hero numbers concurrently instead of waiting for each hero
+    // before starting the next one. Promise.all preserves numeric display order.
+    const results = await Promise.all(
+      Array.from({ length: HERO_COUNT }, (_, index) => {
+        const number = index + 1;
+        return findHeroImage(number).then(src => ({ number, src }));
+      })
+    );
+
+    const fragment = document.createDocumentFragment();
+    for (const { number, src } of results) {
       if (!src) {
         console.warn(`Hero image not found: hero_${number} (png/jpg/jpeg/webp)`);
         continue;
       }
-
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "hero-card";
-      card.setAttribute("aria-pressed", "false");
-      card.setAttribute("aria-label", `Hero ${number}`);
-
-      const image = document.createElement("img");
-      image.src = src;
-      image.alt = `Hero ${number}`;
-      image.loading = "lazy";
-      image.decoding = "async";
-
-      const checkArea = document.createElement("span");
-      checkArea.className = "cb-area";
-      const check = document.createElement("span");
-      check.className = "cb";
-      check.setAttribute("aria-hidden", "true");
-      checkArea.appendChild(check);
-
-      card.append(image, checkArea);
-      card.dataset.heroId = String(number);
-      card.addEventListener("click", () => {
-        const active = card.classList.toggle("active");
-        card.setAttribute("aria-pressed", String(active));
-        const selected = Array.from(grid.querySelectorAll(".hero-card.active"))
-          .map(item => Number(item.dataset.heroId))
-          .sort((a, b) => a - b);
-        window.dispatchEvent(new CustomEvent("muvluv:hero-filter-change", {
-          detail: { selected }
-        }));
-      });
-      grid.appendChild(card);
+      fragment.appendChild(createHeroCard(number, src));
     }
+    grid.appendChild(fragment);
   }
 
   loadHeroes().catch(error => console.error("Hero loading failed:", error));
