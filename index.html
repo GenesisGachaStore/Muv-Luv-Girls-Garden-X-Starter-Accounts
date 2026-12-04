@@ -2732,7 +2732,14 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
   }
   preview.addEventListener('load', positionDesktopArrows);
   window.addEventListener('resize', positionDesktopArrows);
-  const accountImages = () => Array.from(document.querySelectorAll('#accounts .acc > img'));
+  // Navigation follows only accounts currently visible after applying the hero filter.
+  // Hidden cards are excluded, so arrows skip accounts that do not match the filter.
+  const accountImages = () => Array.from(
+    document.querySelectorAll('#accounts .acc:not([hidden]) > img')
+  ).filter(image => {
+    const card = image.closest('.acc');
+    return card && card.hidden !== true && getComputedStyle(card).display !== 'none';
+  });
   let currentIndex = -1;
   let currentAccountNumber = null;
 
