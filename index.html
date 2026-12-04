@@ -1814,9 +1814,9 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   width:48px; height:48px; border:1px solid #ffcc00; border-radius:50%;
   background:#241239; color:#ffe680; font-size:30px; font-weight:bold; cursor:pointer;
 }
-#accountImageViewer .viewer-close { top:16px; right:20px; font-size:28px; }
-#accountImageViewer .viewer-prev { left:18px; top:50%; transform:translateY(-50%); }
-#accountImageViewer .viewer-next { right:18px; top:50%; transform:translateY(-50%); }
+#accountImageViewer .viewer-close { top:16px; right:20px; left:auto; font-size:28px; }
+#accountImageViewer .viewer-prev { left:calc(50% - 780px); top:50%; transform:translateY(-50%); }
+#accountImageViewer .viewer-next { right:calc(50% - 780px); top:50%; transform:translateY(-50%); }
 #accountImageViewer .viewer-btn:hover { background:#6b21a8; color:#fff; box-shadow:0 0 16px rgba(255,204,0,.55); }
 #accountImageViewer .viewer-items-btn {
   display:inline-flex; align-items:center; justify-content:center;
@@ -2500,6 +2500,42 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   let requestToken = 0;
   let touchStartX = 0;
 
+  // Match the account viewer: keep navigation arrows just outside the
+  // actual displayed item image, and place the X beside its upper-right edge.
+  function positionItemControls() {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      prevButton.style.left = '';
+      nextButton.style.left = '';
+      nextButton.style.right = '';
+      closeButton.style.left = '';
+      closeButton.style.right = '';
+      closeButton.style.top = '';
+      return;
+    }
+    const rect = preview.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const buttonSize = 48;
+    const gap = 7;
+    const centerY = rect.top + rect.height / 2;
+    prevButton.style.position = 'fixed';
+    nextButton.style.position = 'fixed';
+    prevButton.style.left = `${Math.max(4, rect.left - buttonSize - gap)}px`;
+    nextButton.style.left = `${Math.min(window.innerWidth - buttonSize - 4, rect.right + gap)}px`;
+    nextButton.style.right = 'auto';
+    prevButton.style.top = `${centerY}px`;
+    nextButton.style.top = `${centerY}px`;
+    prevButton.style.transform = 'translateY(-50%)';
+    nextButton.style.transform = 'translateY(-50%)';
+
+    const closeLeft = Math.min(window.innerWidth - buttonSize - 8, rect.right + 22);
+    closeButton.style.position = 'fixed';
+    closeButton.style.left = `${Math.max(8, closeLeft)}px`;
+    closeButton.style.right = 'auto';
+    closeButton.style.top = `${Math.max(8, rect.top - 52)}px`;
+  }
+  preview.addEventListener('load', positionItemControls);
+  window.addEventListener('resize', positionItemControls);
+
   function closeViewer() {
     requestToken++;
     viewer.classList.remove('open');
@@ -2548,6 +2584,7 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 
     if (imageUrl) {
       preview.src = imageUrl;
+      requestAnimationFrame(positionItemControls);
     } else {
       heading.textContent = `Account #${activeAccount} — ${item.label} (image not found)`;
     }
@@ -2657,6 +2694,44 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
   const preview = viewer.querySelector('img');
   const title = document.getElementById('accountViewerTitle');
   const itemsButton = document.getElementById('accountViewerItemsBtn');
+  const prevArrow = viewer.querySelector('.viewer-prev');
+  const nextArrow = viewer.querySelector('.viewer-next');
+  const closeButton = viewer.querySelector('.viewer-close');
+
+  // Keep desktop arrows beside the image and the X beside its upper-right edge.
+  function positionDesktopArrows() {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      prevArrow.style.left = '';
+      nextArrow.style.left = '';
+      nextArrow.style.right = '';
+      closeButton.style.left = '';
+      closeButton.style.right = '';
+      closeButton.style.top = '';
+      return;
+    }
+    const rect = preview.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const buttonSize = 48;
+    const gap = 7;
+    const centerY = rect.top + rect.height / 2;
+    prevArrow.style.position = 'fixed';
+    nextArrow.style.position = 'fixed';
+    prevArrow.style.left = `${Math.max(4, rect.left - buttonSize - gap)}px`;
+    nextArrow.style.left = `${Math.min(window.innerWidth - buttonSize - 4, rect.right + gap)}px`;
+    nextArrow.style.right = 'auto';
+    prevArrow.style.top = `${centerY}px`;
+    nextArrow.style.top = `${centerY}px`;
+    prevArrow.style.transform = 'translateY(-50%)';
+    nextArrow.style.transform = 'translateY(-50%)';
+
+    const closeLeft = Math.min(window.innerWidth - buttonSize - 8, rect.right + 22);
+    closeButton.style.position = 'fixed';
+    closeButton.style.left = `${Math.max(8, closeLeft)}px`;
+    closeButton.style.right = 'auto';
+    closeButton.style.top = `${Math.max(8, rect.top - 52)}px`;
+  }
+  preview.addEventListener('load', positionDesktopArrows);
+  window.addEventListener('resize', positionDesktopArrows);
   const accountImages = () => Array.from(document.querySelectorAll('#accounts .acc > img'));
   let currentIndex = -1;
   let currentAccountNumber = null;
@@ -2677,6 +2752,7 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
     preview.src = image.currentSrc || image.src;
     preview.alt = `Account #${accountNumber}`;
     title.textContent = `Account #${accountNumber}`;
+    requestAnimationFrame(positionDesktopArrows);
   }
 
   function openViewer(image) {
@@ -2686,6 +2762,7 @@ var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
     showAccount(currentIndex);
     viewer.classList.add('open');
     viewer.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(positionDesktopArrows);
     document.body.style.overflow = 'hidden';
   }
 
