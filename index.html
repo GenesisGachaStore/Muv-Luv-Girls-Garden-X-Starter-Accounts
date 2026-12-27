@@ -2066,7 +2066,27 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   object-fit: contain !important;
   background: #10091b !important;
 }
-#heroesGrid .hero-name-label { display: none !important; }
+#heroesGrid .hero-name-label {
+  display: flex !important;
+  position: static !important;
+  width: 100% !important;
+  min-height: 22px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(168,85,247,.35) !important;
+  background: #140b24 !important;
+  color: #ffe680 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
 /* Dedicated checkbox row below the unchanged full-size hero image. */
 #heroesGrid .cb-area {
   position: relative !important;
@@ -2134,6 +2154,77 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   font-size: 12px !important;
   font-weight: 900 !important;
   line-height: 1 !important;
+}
+</style>
+
+
+<style id="hero-name-two-line-fix">
+/* Allow long hero names to wrap into at most two readable lines. */
+#heroesGrid .hero-name-label {
+  display: -webkit-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  height: auto !important;
+  max-height: 2.8em !important;
+  padding: 5px 5px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+}
+</style>
+
+<style id="hero-full-name-and-variant-layout">
+#heroesGrid .hero-name-label {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-height: 62px !important;
+  max-height: none !important;
+  height: auto !important;
+  padding: 5px 5px 6px !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.12 !important;
+}
+#heroesGrid .hero-name-character {
+  display: block !important;
+  max-width: 100% !important;
+  color: #ffe680 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  overflow-wrap: anywhere !important;
+}
+#heroesGrid .hero-name-title {
+  display: block !important;
+  max-width: 100% !important;
+  color: #e5d5ff !important;
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  overflow-wrap: anywhere !important;
+}
+#heroesGrid .hero-name-variant {
+  display: inline-block !important;
+  margin-top: 2px !important;
+  padding: 2px 6px !important;
+  border: 1px solid rgba(255, 204, 0, .55) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #38204f, #21132f) !important;
+  color: #ffd76a !important;
+  font-size: 7px !important;
+  font-weight: 900 !important;
+  letter-spacing: .45px !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
 }
 </style>
 
@@ -2249,8 +2340,201 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   const HERO_FOLDER = "heroes/";
   const HERO_COUNT = 78;
   const HERO_EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
+  const HERO_NAMES_FILE = "heroes/heroes.txt";
+  // Embedded heroes.txt: display order follows these lines exactly.
+  const EMBEDDED_HEROES_TXT = `hero_2 = Senka Himekawa - Christmas Strategist (Aggressive)
+hero_3 = Liu Cuilan - Architect of Chaos (Aggressive)
+hero_5 = Evi Leenhardt - Genius Hacker (Aggressive)
+hero_13 = Rosie Hughes - Bewitching Promo Girl (Aggressive)
+hero_20 = Meru Momozono - Sirius Sugar's Ace (Aggressive)
+hero_22 = Fee Drese - Shy and Steamy (Aggressive)
+hero_26 = Uruu Namise - Timid Girl Seeking Praise (Aggressive)
+hero_27 = Saya Shiun - Bunny in Heat (Aggressive)
+hero_31 = Layla Jenkins - Fighting Entrepreneur (Aggressive)
+hero_32 = Laura Kuromori - Mountain Guardian (Aggressive)
+hero_33 = Jiang Xiaohua - Committee Strategist (Aggressive)
+hero_36 = Noelle Arouet - Sports Fest Hooligan (Aggressive)
+hero_39 = Lilly Lavoie - Heroic Singer (Aggressive)
+hero_41 = Charlotte Blanc - Devoted Older Sister (Aggressive)
+hero_44 = Miriam Hayward - High-Spirited Archmage (Aggressive)
+hero_46 = Mao Taiga - Midsummer Chief Prefect (Aggressive)
+hero_48 = Layla Jenkins - Gorgeous Night Party (Aggressive)
+hero_71 = Hiiro Sakakino - Sprinting Lone Wolf of Freedom (Aggressive)
+hero_6 = Rosie Hughes - Fantasy Sculptor (Shy)
+hero_11 = Kanon Momozono - Self-Proclaimed Queen of Everything (Shy)
+hero_17 = Liu Cuilan - Shy Casino Bunny (Shy)
+hero_19 = Olga Volkova - Loving Mother of the Steamy Hot Springs (Shy)
+hero_24 = Evi Leenhardt - Jiangshi Hacker (Shy)
+hero_38 = Senka Himekawa - Cutthroat Strategist (Shy)
+hero_42 = Meru Momozono - Feelings Walking Side-by-Side (Shy)
+hero_45 = Miu Kirisaki - Shy Maid of the Mansion (Shy)
+hero_47 = Chiyuru Tsukigase - Maze Enthusiast (Shy)
+hero_49 = Lilly Lavoie - Former Diva Who Stepped Off the Stage (Shy)
+hero_51 = Kate Fournier - Pure-Hearted Noble Knight (Shy)
+hero_53 = Julie Stacy - Snowy Mountain Girl (Shy)
+hero_60 = Anis Bennett - Seaside Sweet Devil (Shy)
+hero_63 = Shirona Ichijo - Radiant Ray of Hope (Shy)
+hero_64 = Fee Drese - Hot Spring (Shy)
+hero_66 = Lydia Eldridge - Helping Stroll in Summer (Shy)
+hero_68 = Tatiana Drozdova - Sage of Deep Insight (Shy)
+hero_75 = Rami Kuchiba - Fierce Competitor (Shy)
+hero_69 = Olga & Nadja - Intertwined Mother-Daughter Bond (Cute / Aggressive)
+hero_4 = Flute Melville - Gyaru Influencer (Cute)
+hero_7 = Luna Mellow - Smart and Hungry (Cute)
+hero_8 = Aoi Ikoma - Strict Disciplinarian (Cute)
+hero_25 = Kate Fournier - Timid Paladin (Cute)
+hero_29 = Nataliya Cherkasova - Shy Girl with a Bear (Cute)
+hero_34 = Elena Pastelkova - Heart-Attuned Life of the Party (Cute)
+hero_35 = Nanairo Narutaki - Versatile Leader (Cute)
+hero_37 = Sumika Kagami - True Childhood Friend (Cute)
+hero_43 = Evi Leenhardt - Ideal-Seeking Executive Member (Cute)
+hero_52 = Dorothea Kirkland - Herald of a New Era (Cute)
+hero_57 = Maya Tachibana - Warm-Hearted School Doctor (Cute)
+hero_58 = Yui Takamura - Noble Swordswoman of the Empire (Cute)
+hero_65 = Rami Kuchiba - New Year's Lucky Charm (Cute)
+hero_70 = Anis Bennett - Love-Hungry Tease (Cute)
+hero_73 = Kurara Kira - Forthright Tsundere (Cute)
+hero_74 = Shinka Himukai - Sports Fest Supporter (Cute)
+hero_1 = Aoi Ikoma - Graceful Flower of Order (Smart)
+hero_9 = Maia Yunagi - Gentle Slacker (Smart)
+hero_10 = Saya Shiun - Secretly Yearning Lady (Smart)
+hero_12 = Fee Drese - Enthusiastic Executive Member (Smart)
+hero_14 = Chiyuru Tsukigase - New Year's Maze Expert (Smart)
+hero_15 = Rami Kuchiba - Indomitable Wings Soaring the Sky (Smart)
+hero_16 = Aya Monove - Warrior of the Frontier Military Realm (Smart)
+hero_18 = Harriet Mills - Sharp-Tongued Grand Sage (Smart)
+hero_21 = Yulia Barnes - Hedonistic Wild Card (Smart)
+hero_23 = Flute Melville - #CuteVampireStreamer♪ (Smart)
+hero_40 = Meru Momozono - Self-Proclaimed Top Idol (Smart)
+hero_54 = Nina/Gina Mishina - Twin-Winged Frontrunners (Smart)
+hero_56 = Sienna Clark - Former Diva (Smart)
+hero_59 = Jiang Xiaohua - Beachside Schemer (Smart)
+hero_61 = Lucie Moorcroft - Close Companion (Smart)
+hero_62 = Reivel Brightleaf - Noble Runway Model (Smart)
+hero_72 = Kurara Kira - Christmas Singer (Smart)
+hero_77 = Lilly Lavoie - Hero of Justice (Smart)
+hero_28 = Lydia Eldridge - Pure-Hearted Genius (Comical)
+hero_50 = Lilly Lavoie - Quiet Diva Weaving Melodies (Comical)
+hero_55 = Liliya Oriens - Saint of the Holy Divine Realm (Comical)
+hero_78 = Dorothea Kirkland - Noble Grace (Comical)
+hero_30 = Kotoha - Rebel vs. the World (Clever)
+hero_67 = Olga Volkova - Steely Veteran Mother (Clever)
+hero_76 = Hiiro Sakakino - Scarlet Lone Wolf (Clever)`;
   const grid = document.getElementById("heroesGrid");
   if (!grid) return;
+
+  // Keep known character variants (Smart, Cute, etc.) as a separate badge;
+  // remove other parenthetical notes such as "(ne citaj)".
+  const HERO_VARIANTS = new Set(["smart", "aggressive", "cute", "shy", "comical", "clever", "cute / aggressive"]);
+  function formatHeroName(value) {
+    const raw = String(value || "").trim();
+    const variantMatch = raw.match(/\(([^()]*)\)\s*$/);
+    const candidate = variantMatch ? variantMatch[1].trim() : "";
+    const variant = HERO_VARIANTS.has(candidate.toLowerCase()) ? candidate : "";
+    const withoutParentheses = raw.replace(/\s*\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim();
+    const parts = withoutParentheses.split(/\s+-\s+/, 2);
+    return { character: parts[0] || "", title: parts[1] || "", variant };
+  }
+  function cleanHeroName(value) {
+    const formatted = formatHeroName(value);
+    return [formatted.character, formatted.title].filter(Boolean).join(" - ");
+  }
+
+  // Supports hero_1 = Name, hero_1: Name, 1 = Name, or one name per line.
+  function parseHeroNames(content) {
+    const names = new Map();
+    const lines = content.replace(/^\uFEFF/, "").split(/\r?\n/);
+    let sequentialNumber = 0;
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#") || line.startsWith("//")) continue;
+      const match = line.match(/^(?:hero[_ -]?)?(\d+)\s*(?:=|:|\t|\s-\s)\s*(.*?)\s*$/i);
+      if (match) {
+        const number = Number(match[1]);
+        const name = cleanHeroName(match[2]);
+        if (number >= 1 && name) names.set(number, name);
+      } else {
+        if (/^(heroji|heroes|hero names)$/i.test(line)) continue;
+        const name = cleanHeroName(line);
+        if (name) {
+          sequentialNumber += 1;
+          names.set(sequentialNumber, name);
+        }
+      }
+    }
+    return names;
+  }
+
+  function applyHeroNames(names) {
+    grid.querySelectorAll(".hero-name-label").forEach(label => {
+      const number = Number(label.dataset.heroNumber);
+      const rawName = names.get(number);
+      const formatted = formatHeroName(rawName);
+      if (!rawName || (!formatted.character && !formatted.title)) {
+        label.textContent = `hero_${number}`;
+        label.setAttribute("aria-label", `hero_${number}`);
+        return;
+      }
+      label.replaceChildren();
+      const character = document.createElement("span");
+      character.className = "hero-name-character";
+      character.textContent = formatted.character;
+      label.appendChild(character);
+      if (formatted.title) {
+        const title = document.createElement("span");
+        title.className = "hero-name-title";
+        title.textContent = formatted.title;
+        label.appendChild(title);
+      }
+      if (formatted.variant) {
+        const variant = document.createElement("span");
+        variant.className = "hero-name-variant";
+        variant.textContent = formatted.variant;
+        label.appendChild(variant);
+      }
+      label.setAttribute("aria-label", [formatted.character, formatted.title, formatted.variant].filter(Boolean).join(" - "));
+    });
+  }
+
+  function addManualHeroesFileLoader() {
+    if (document.getElementById("heroesTxtManualLoader")) return;
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;";
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".txt,text/plain";
+    input.id = "heroesTxtManualLoader";
+    input.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "📄 Učitaj heroes.txt";
+    button.style.cssText = "padding:8px 14px;border:1px solid #9b59ff;border-radius:8px;background:#21132f;color:#fff;font-weight:700;cursor:pointer;";
+    const status = document.createElement("span");
+    status.style.cssText = "color:#c9b6e8;font-size:12px;";
+    status.textContent = "Odaberi heroes.txt ako automatsko čitanje nije dostupno.";
+    button.addEventListener("click", () => input.click());
+    input.addEventListener("change", async () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const names = parseHeroNames(await file.text());
+        applyHeroNames(names);
+        status.textContent = `Učitano ${names.size} imena iz ${file.name}`;
+      } catch (error) {
+        status.textContent = "Greška pri čitanju TXT fajla.";
+        console.error(error);
+      }
+    });
+    wrap.append(button, input, status);
+    grid.parentNode.insertBefore(wrap, grid);
+  }
+
+  async function loadHeroNames() {
+    // Use the embedded heroes.txt as the single source of truth for names and order.
+    const names = parseHeroNames(EMBEDDED_HEROES_TXT);
+    console.info(`Loaded ${names.size} hero name(s) from embedded heroes.txt`);
+    return names;
+  }
 
   function findHeroImage(number) {
     return new Promise(resolve => {
@@ -2270,7 +2554,7 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
     });
   }
 
-  function createHeroCard(number, src) {
+  function createHeroCard(number, src, heroNames) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "hero-card";
@@ -2290,14 +2574,43 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
     check.setAttribute("aria-hidden", "true");
     checkArea.appendChild(check);
 
-    card.append(image, checkArea);
+    // Show the real name from heroji.txt when available; otherwise show the file ID.
+    const heroLabel = document.createElement("span");
+    heroLabel.className = "hero-name-label";
+    heroLabel.dataset.heroNumber = String(number);
+    const rawName = heroNames.get(number);
+    const formatted = formatHeroName(rawName);
+    if (!rawName || (!formatted.character && !formatted.title)) {
+      heroLabel.textContent = `hero_${number}`;
+      heroLabel.setAttribute("aria-label", `hero_${number}`);
+    } else {
+      const character = document.createElement("span");
+      character.className = "hero-name-character";
+      character.textContent = formatted.character;
+      heroLabel.appendChild(character);
+      if (formatted.title) {
+        const title = document.createElement("span");
+        title.className = "hero-name-title";
+        title.textContent = formatted.title;
+        heroLabel.appendChild(title);
+      }
+      if (formatted.variant) {
+        const variant = document.createElement("span");
+        variant.className = "hero-name-variant";
+        variant.textContent = formatted.variant;
+        heroLabel.appendChild(variant);
+      }
+      heroLabel.setAttribute("aria-label", [formatted.character, formatted.title, formatted.variant].filter(Boolean).join(" - "));
+    }
+
+    card.append(image, checkArea, heroLabel);
     card.dataset.heroId = String(number);
     card.addEventListener("click", () => {
       const active = card.classList.toggle("active");
       card.setAttribute("aria-pressed", String(active));
+      // Keep selected hero IDs in the same visual order as heroes.txt.
       const selected = Array.from(grid.querySelectorAll(".hero-card.active"))
-        .map(item => Number(item.dataset.heroId))
-        .sort((a, b) => a - b);
+        .map(item => Number(item.dataset.heroId));
       window.dispatchEvent(new CustomEvent("muvluv:hero-filter-change", {
         detail: { selected }
       }));
@@ -2306,6 +2619,7 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   }
 
   async function loadHeroes() {
+    const heroNames = await loadHeroNames();
     // Probe all hero numbers concurrently instead of waiting for each hero
     // before starting the next one. Promise.all preserves numeric display order.
     const results = await Promise.all(
@@ -2315,15 +2629,25 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
       })
     );
 
+    // Build a lookup by original hero number, then append cards in the exact
+    // insertion order of heroes.txt. Map preserves the TXT line order.
+    const resultByNumber = new Map(results.map(item => [item.number, item]));
+    const orderedNumbers = Array.from(heroNames.keys());
+    // Keep any image IDs absent from heroes.txt at the end, without renumbering.
+    for (let number = 1; number <= HERO_COUNT; number++) {
+      if (!heroNames.has(number)) orderedNumbers.push(number);
+    }
+
     const fragment = document.createDocumentFragment();
-    for (const { number, src } of results) {
-      if (!src) {
+    for (const number of orderedNumbers) {
+      const item = resultByNumber.get(number);
+      if (!item || !item.src) {
         console.warn(`Hero image not found: hero_${number} (png/jpg/jpeg/webp)`);
         continue;
       }
-      fragment.appendChild(createHeroCard(number, src));
+      fragment.appendChild(createHeroCard(number, item.src, heroNames));
     }
-    grid.appendChild(fragment);
+    grid.replaceChildren(fragment);
   }
 
   loadHeroes().catch(error => console.error("Hero loading failed:", error));
